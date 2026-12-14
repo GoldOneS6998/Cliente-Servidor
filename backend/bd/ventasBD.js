@@ -13,7 +13,7 @@ function timestampToReadableDate(timestamp) {
     const hours = String(date.getHours()).padStart(2, '0');
     const minutes = String(date.getMinutes()).padStart(2, '0');
     const seconds = String(date.getSeconds()).padStart(2, '0');
-    
+
     return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 }
 
@@ -37,12 +37,12 @@ async function buscarPorId(id) {
     if (!ventaDoc.exists) {
         return null;  // Si no existe la venta, retorna null
     }
-    
+
     const data = ventaDoc.data();
     if (data.fecha_hora && data.fecha_hora._seconds) {
         data.fecha_hora = timestampToReadableDate(data.fecha_hora); // Convertir la fecha a formato legible
     }
-    
+
     return { id: ventaDoc.id, ...data };
 }
 
@@ -82,7 +82,7 @@ async function modificarVenta(id, data) {
         id_producto: data.id_producto || venta.id_producto,
         id_usuario: data.id_usuario || venta.id_usuario,
         estatus: data.estatus || venta.estatus,
-        fecha_hora: data.fecha_hora ? admin.firestore.Timestamp.fromDate(new Date(data.fecha_hora)) : venta.fecha_hora
+        ...(data.fecha_hora ? { fecha_hora: admin.firestore.Timestamp.fromDate(new Date(data.fecha_hora)) } : {})
     });
 
     return { success: true, message: "Venta modificada con éxito." };

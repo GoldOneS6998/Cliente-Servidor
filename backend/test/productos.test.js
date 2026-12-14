@@ -6,7 +6,7 @@ const admin = require("firebase-admin");
 
 require("dotenv").config();
 
-test("El catálogo refleja altas, cambios de inventario y bajas", async (t) => {
+test("El catálogo permite registrar, consultar y cancelar una venta", async (t) => {
     assert.match(process.env.FIRESTORE_EMULATOR_HOST || "", /^127\.0\.0\.1:\d+$/,
         "Configura el emulador local antes de ejecutar esta prueba");
     process.env.GCLOUD_PROJECT = "demo-prueba-" + randomUUID().slice(0, 8);
@@ -37,13 +37,25 @@ test("El catálogo refleja altas, cambios de inventario y bajas", async (t) => {
     const cambio = { ...creado, precio: 28 };
     assert.equal(await request("/prod/modificarProducto/" + creado.id, "PUT", cambio), true);
     assert.equal((await request("/prod/buscarPorId/" + creado.id)).precio, 28);
-    assert.equal(await request("/prod/borrarProducto/" + creado.id, "DELETE"), true);
-    assert.deepEqual(await request(listado), []);
 
     const usuario = { nombre: "Ana", usuario: "ana", password: randomUUID() };
     assert.equal(await request("/usu/nuevoUsuario", "POST", usuario), true);
     const [registro] = await request("/usu/mostrarUsuarios");
     assert.equal(registro.nombre, "Ana");
     assert.ok(!("password" in registro) && !("salt" in registro));
+
+    const venta = { id_usuario: registro.id, id_producto: creado.id, cantidad: 2 };
+    const { ventaValida: id } = await request("/vent/nuevaVenta", "POST", venta);
+    assert.ok(id);
+    assert.equal((await request("/vent/buscarPorId/" + id)).estatus, "pendiente");
+    await request("/vent/marcarComoVendida/" + id, "PUT");
+    assert.equal((await request("/vent/buscarPorId/" + id)).estatus, "vendido");
+    await request("/vent/cancelarVenta/" + id, "PUT");
+    assert.equal((await request("/vent/buscarPorId/" + id)).estatus, "cancelado");
+    assert.ok((await request("/vent/borrarVenta/" + id, "DELETE")).success);
+    assert.deepEqual(await request("/vent/"), []);
+
+    assert.equal(await request("/prod/borrarProducto/" + creado.id, "DELETE"), true);
+    assert.deepEqual(await request(listado), []);
     assert.equal(await request("/usu/borrarUsuario/" + registro.id, "DELETE"), true);
 });

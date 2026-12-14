@@ -1,3 +1,5 @@
+![Panteras · Inventario y servicios HTTP](./docs/portada.svg)
+
 # Panteras · Aplicación cliente-servidor
 
 Una interfaz en Next.js consume tres grupos de rutas de Express. Cada grupo separa las operaciones HTTP, la validación de los datos y la lectura o escritura en Firestore.
@@ -19,12 +21,12 @@ firebase emulators:start --only firestore --project demo-panteras
 ```sh
 cd backend
 npm ci
-node -e "const fs=require('node:fs');fs.writeFileSync('.env',fs.readFileSync('.env.example','utf8'),{flag:'wx'})"
+npm run setup:local
 npm test
 npm start
 ```
 
-El comando de configuración solo se ejecuta la primera vez y evita sobrescribir un archivo `.env` existente. La prueba crea, consulta, edita y elimina un producto en el emulador. No guardes archivos de claves en el repositorio.
+El comando de configuración solo se ejecuta la primera vez y evita sobrescribir un archivo `.env` existente. La prueba crea y edita un producto, registra un usuario, da de alta una venta, comprueba su cancelación y limpia los registros en el emulador. No guardes archivos de claves en el repositorio.
 
 **3. Interfaz de Next.js** en el puerto 3001
 
@@ -35,6 +37,16 @@ npm run dev
 ```
 
 Abre [el panel](http://localhost:3001). Crea el producto **Cuaderno**, con 10 unidades y precio de 25, y comprueba el resultado en [la API](http://localhost:3000/prod/mostrarProductos). Después agrega un usuario ficticio y registra una venta.
+
+## Contrato de las rutas
+
+| Área | Consulta | Alta | Edición |
+| --- | --- | --- | --- |
+| Usuarios | `GET /usu/mostrarUsuarios` | `POST /usu/nuevoUsuario` | `PUT /usu/modificarUsuario/:id` |
+| Productos | `GET /prod/mostrarProductos` | `POST /prod/nuevoProducto` | `PUT /prod/modificarProducto/:id` |
+| Ventas | `GET /vent/` | `POST /vent/nuevaVenta` | `PUT /vent/modificarVenta/:id` |
+
+Una venta comienza como `pendiente`. La [prueba de integración](./backend/test/productos.test.js) verifica los cambios a `vendido` y `cancelado` mediante la API y consulta el resultado en Firestore.
 
 ## Alcance
 
