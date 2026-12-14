@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import BorrarVenta from "@/components/borrarVent"; // Asegúrate de tener este componente
 import Link from "next/link";
 import axios from "axios";

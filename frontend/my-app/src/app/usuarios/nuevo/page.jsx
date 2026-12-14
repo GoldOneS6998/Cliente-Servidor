@@ -11,11 +11,11 @@ async function guardarUsuario(e){
         usuario:document.getElementById("usuario").value,
         password:document.getElementById("password").value
 
-    }   
+    }
 
     //console.log(datos);
     const respuesta = await axios.post(url, datos);
-    window.location.href="http://localhost:3001/usuarios/mostrar";
+    window.location.href="/usuarios/mostrar";
 
 }
 export default function NuevoUsuario() {

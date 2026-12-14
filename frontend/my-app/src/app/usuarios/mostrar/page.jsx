@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import BorrarUsuario from "@/components/borrarUsu";
 import Link from "next/link";
 import axios from "axios";
@@ -29,7 +31,7 @@ export default async function Usuarios(){
                             <tr key={i}>
                                 <td>{i + 1}</td>
                                 <td>{usuario.nombre}</td>
-                                <td>{usuario.usuario}</td> 
+                                <td>{usuario.usuario}</td>
                                 <td><BorrarUsuario id={usuario.id} /></td>
                                 <td>
                                     <Link href={`/usuarios/modificar/${usuario.id}`} className="btn btn-primary">

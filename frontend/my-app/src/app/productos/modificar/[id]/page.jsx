@@ -11,7 +11,7 @@ export default function ModificarProducto({ params }) {
 
     useEffect(() => {
         // Cargar datos del producto al montar el componente
-        axios.get(`http://localhost:3000/prod/mostrarProducto/${id}`)
+        axios.get(`http://localhost:3000/prod/buscarPorId/${id}`)
             .then(response => setProducto(response.data))
             .catch(error => console.error("Error al obtener producto:", error));
     }, [id]);
@@ -19,7 +19,7 @@ export default function ModificarProducto({ params }) {
     const modificarProducto = async (e) => {
         e.preventDefault();
         const url = `http://localhost:3000/prod/modificarProducto/${id}`;
-        
+
         try {
             await axios.put(url, producto);
             router.push("/productos/mostrar");
@@ -38,35 +38,35 @@ export default function ModificarProducto({ params }) {
                     <div className="card-body">
                         <div className="mb-3">
                             <label htmlFor="producto" className="form-label">Producto</label>
-                            <input 
-                                className="form-control" 
-                                id="producto" 
-                                required 
-                                type="text" 
-                                value={producto.producto} 
+                            <input
+                                className="form-control"
+                                id="producto"
+                                required
+                                type="text"
+                                value={producto.producto}
                                 onChange={(e) => setProducto({ ...producto, producto: e.target.value })}
                             />
                         </div>
                         <div className="mb-3">
                             <label htmlFor="precio" className="form-label">Precio</label>
-                            <input 
-                                className="form-control" 
-                                id="precio" 
-                                required 
-                                type="number" 
-                                step="0.01" 
-                                value={producto.precio} 
+                            <input
+                                className="form-control"
+                                id="precio"
+                                required
+                                type="number"
+                                step="0.01"
+                                value={producto.precio}
                                 onChange={(e) => setProducto({ ...producto, precio: e.target.value })}
                             />
                         </div>
                         <div className="mb-3">
                             <label htmlFor="stock" className="form-label">Stock</label>
-                            <input 
-                                className="form-control" 
-                                id="stock" 
-                                required 
-                                type="number" 
-                                value={producto.stock} 
+                            <input
+                                className="form-control"
+                                id="stock"
+                                required
+                                type="number"
+                                value={producto.stock}
                                 onChange={(e) => setProducto({ ...producto, stock: e.target.value })}
                             />
                         </div>

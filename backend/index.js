@@ -1,28 +1,22 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 
-// Importación de rutas existentes
-const usuariosRutas = require("./rutas/rutasUsuarios");
-const productosRutas = require("./rutas/rutasProductos");
-
-// Importación de la nueva ruta para ventas
-const ventasRutas = require("./rutas/rutasVentas");
-
 const app = express();
+app.use(cors({ origin: "http://localhost:3001", credentials: true }));
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+app.set("json replacer", (key, value) =>
+    ["password", "salt"].includes(key) ? undefined : value
+);
 
-// Configuración de middlewares
-app.use(express.urlencoded({ extended: true })); // Aceptar datos de formulario
-app.use(express.json()); // Aceptar JSON en el cuerpo de la solicitud
-app.use(cors()); // Permitir peticiones desde cualquier origen
+app.use("/usu", require("./rutas/rutasUsuarios"));
+app.use("/prod", require("./rutas/rutasProductos"));
+app.use("/vent", require("./rutas/rutasVentas"));
 
-// Rutas
-app.use("/usu", usuariosRutas);  // Rutas para usuarios
-app.use("/prod", productosRutas); // Rutas para productos
-app.use("/vent", ventasRutas);  // Rutas para ventas
+if (require.main === module) {
+    const port = process.env.PORT || 3000;
+    app.listen(port, "localhost", () => console.log("API en http://localhost:" + port));
+}
 
-// Configuración del puerto del servidor
-const port = process.env.PORT || 3000;
-
-app.listen(port, () => {
-    console.log("Servidor en http://localhost:" + port);
-});
+module.exports = app;

@@ -13,7 +13,7 @@ export default function ModificarVenta({ params }) {
         const fechaActual = new Date();
         const fechaISO = fechaActual.toISOString().slice(0, 16); // Formato: YYYY-MM-DDTHH:mm
 
-        axios.get(`http://localhost:3000/vent/mostrarVenta/${id}`)
+        axios.get(`http://localhost:3000/vent/buscarPorId/${id}`)
             .then(response => setVenta({ ...response.data, fecha_hora: fechaISO }))
             .catch(error => console.error("Error al obtener la venta:", error));
     }, [id]);
@@ -21,7 +21,7 @@ export default function ModificarVenta({ params }) {
     const modificarVenta = async (e) => {
         e.preventDefault();
         const url = `http://localhost:3000/vent/modificarVenta/${id}`;
-        
+
         try {
             await axios.put(url, venta);
             router.push("/ventas/mostrar");
@@ -40,22 +40,22 @@ export default function ModificarVenta({ params }) {
                     <div className="card-body">
                         <div className="mb-3">
                             <label htmlFor="cantidad" className="form-label">Cantidad</label>
-                            <input 
-                                className="form-control" 
-                                id="cantidad" 
-                                required 
-                                type="number" 
-                                value={venta.cantidad} 
+                            <input
+                                className="form-control"
+                                id="cantidad"
+                                required
+                                type="number"
+                                value={venta.cantidad}
                                 onChange={(e) => setVenta({ ...venta, cantidad: e.target.value })}
                             />
                         </div>
                         <div className="mb-3">
                             <label htmlFor="estatus" className="form-label">Estatus</label>
-                            <select 
-                                className="form-control" 
-                                id="estatus" 
-                                required 
-                                value={venta.estatus} 
+                            <select
+                                className="form-control"
+                                id="estatus"
+                                required
+                                value={venta.estatus}
                                 onChange={(e) => setVenta({ ...venta, estatus: e.target.value })}
                             >
                                 <option value="pendiente">Pendiente</option>
@@ -65,34 +65,34 @@ export default function ModificarVenta({ params }) {
                         </div>
                         <div className="mb-3">
                             <label htmlFor="fecha_hora" className="form-label">Fecha</label>
-                            <input 
-                                className="form-control" 
-                                id="fecha_hora" 
-                                required 
-                                type="datetime-local" 
-                                value={venta.fecha_hora} 
+                            <input
+                                className="form-control"
+                                id="fecha_hora"
+                                required
+                                type="datetime-local"
+                                value={venta.fecha_hora}
                                 onChange={(e) => setVenta({ ...venta, fecha_hora: e.target.value })}
                             />
                         </div>
                         <div className="mb-3">
                             <label htmlFor="id_producto" className="form-label">ID Producto</label>
-                            <input 
-                                className="form-control" 
-                                id="id_producto" 
-                                required 
-                                type="text" 
-                                value={venta.id_producto} 
+                            <input
+                                className="form-control"
+                                id="id_producto"
+                                required
+                                type="text"
+                                value={venta.id_producto}
                                 onChange={(e) => setVenta({ ...venta, id_producto: e.target.value })}
                             />
                         </div>
                         <div className="mb-3">
                             <label htmlFor="id_usuario" className="form-label">ID Usuario</label>
-                            <input 
-                                className="form-control" 
-                                id="id_usuario" 
-                                required 
-                                type="text" 
-                                value={venta.id_usuario} 
+                            <input
+                                className="form-control"
+                                id="id_usuario"
+                                required
+                                type="text"
+                                value={venta.id_usuario}
                                 onChange={(e) => setVenta({ ...venta, id_usuario: e.target.value })}
                             />
                         </div>

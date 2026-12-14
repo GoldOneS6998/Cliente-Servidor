@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import BorrarProducto from "@/components/borrarProd"; // Cambia el componente para borrar productos
 import Link from "next/link";
 import axios from "axios";

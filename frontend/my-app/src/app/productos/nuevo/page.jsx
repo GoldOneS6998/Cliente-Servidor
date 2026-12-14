@@ -15,7 +15,7 @@ async function guardarProducto(e) {
     try {
         const respuesta = await axios.post(url, datos);
         console.log("Producto guardado:", respuesta.data);
-        window.location.href = "http://localhost:3001/productos/mostrar";
+        window.location.href = "/productos/mostrar";
     } catch (error) {
         console.error("Error al guardar el producto:", error.response ? error.response.data : error.message);
     }

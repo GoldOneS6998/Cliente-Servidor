@@ -16,7 +16,7 @@ async function guardarVenta(e) {
 
     try {
         const respuesta = await axios.post(url, datos);
-        window.location.href = "http://localhost:3001/ventas/mostrar";
+        window.location.href = "/ventas/mostrar";
     } catch (error) {
         console.error('Error al guardar la venta:', error.response ? error.response.data : error.message);
     }

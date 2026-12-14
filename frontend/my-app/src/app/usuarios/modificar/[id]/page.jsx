@@ -11,15 +11,15 @@ export default function ModificarUsuario({ params }) {
 
     useEffect(() => {
         // Cargar datos del usuario al montar el componente
-        axios.get(`http://localhost:3000/usu/mostrarUsuario/${id}`)
-            .then(response => setUsuario(response.data))
+        axios.get(`http://localhost:3000/usu/buscarPorId/${id}`)
+            .then(response => setUsuario({ ...response.data, password: "" }))
             .catch(error => console.error("Error al obtener usuario:", error));
     }, [id]);
 
     const modificarUsuario = async (e) => {
         e.preventDefault();
         const url = `http://localhost:3000/usu/modificarUsuario/${id}`;
-        
+
         try {
             await axios.put(url, usuario);
             router.push("/usuarios/mostrar");
@@ -38,34 +38,33 @@ export default function ModificarUsuario({ params }) {
                     <div className="card-body">
                         <div className="mb-3">
                             <label htmlFor="nombre" className="form-label">Nombre</label>
-                            <input 
-                                className="form-control" 
-                                id="nombre" 
-                                required 
-                                type="text" 
-                                value={usuario.nombre} 
+                            <input
+                                className="form-control"
+                                id="nombre"
+                                required
+                                type="text"
+                                value={usuario.nombre}
                                 onChange={(e) => setUsuario({ ...usuario, nombre: e.target.value })}
                             />
                         </div>
                         <div className="mb-3">
                             <label htmlFor="password" className="form-label">Contraseña</label>
-                            <input 
-                                className="form-control" 
-                                id="password" 
-                                required 
-                                type="password" 
-                                value={usuario.password} 
+                            <input
+                                className="form-control"
+                                id="password"
+                                type="password"
+                                value={usuario.password}
                                 onChange={(e) => setUsuario({ ...usuario, password: e.target.value })}
                             />
                         </div>
                         <div className="mb-3">
                             <label htmlFor="usuario" className="form-label">Usuario</label>
-                            <input 
-                                className="form-control" 
-                                id="usuario" 
-                                required 
-                                type="text" 
-                                value={usuario.usuario} 
+                            <input
+                                className="form-control"
+                                id="usuario"
+                                required
+                                type="text"
+                                value={usuario.usuario}
                                 onChange={(e) => setUsuario({ ...usuario, usuario: e.target.value })}
                             />
                         </div>

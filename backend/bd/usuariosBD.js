@@ -18,7 +18,7 @@ async function mostrarUsuarios(){
     usuarios.forEach(usuario => {
         //console.log(usuario.id);
         const usuario1= new  Usuario({id:usuario.id,...usuario.data()});
-        const usuario2 = usuario1.getUsuario;        
+        const usuario2 = usuario1.getUsuario;
         if(validarDatos(usuario2)){
             usuariosValidos.push(usuario2);
         }
@@ -54,7 +54,7 @@ async function nuevoUsuario(data){
 }
 
 async function borrarUsuario(id) {
-    const usuario = buscarPorId(id);
+    const usuario = await buscarPorId(id);
     var borrado=false;
     if(usuario.error!=true){
         await usuariosBD.doc(id).delete();
@@ -70,14 +70,16 @@ async function modificarUsuario(id, data) {
         return { error: "Usuario no encontrado" };
     }
 
-    // Asegúrate de que `tipoUsuario` esté definido, o asigna un valor predeterminado
-    data.tipoUsuario = data.tipoUsuario || usuarioExistente.tipoUsuario || "usuario";
+
+    data = { nombre: data.nombre, usuario: data.usuario, password: data.password };
 
     if (data.password) {
         // Si se envía una nueva contraseña, encripta y actualiza
         const { salt, hash } = encriptarPassword(data.password);
         data.password = hash;
         data.salt = salt;
+    } else {
+        delete data.password;
     }
 
     const usuarioModificado = new Usuario({ id, ...usuarioExistente, ...data });
@@ -96,21 +98,3 @@ module.exports = {
     buscarPorId,
     modificarUsuario // Asegúrate de que esta línea esté presente
 };
-
-
-
-//borrarUsuario("uesXjacKyMTWoUuls1Bx"); //id correcto
-//borrarUsuario("uesXjacKyMTWoUuls1Bx"); //id datos incorrecto
-//borrarUsuario("ueasdgwqXfscKfggWoUuls1Bx"); //id no existe
-
-/*data={
-    nombre:"Zeus",
-    usuario:"diosdelrayo",
-    password:"abc"
-}
-
-nuevoUsuario(data);*/
-
-//buscarPorId("100");
-//buscarPorId("YJP9twhaD4xkRHv4xqdc");
-//mostrarUsuarios();  
